@@ -52,17 +52,15 @@
       font-size: 15px;
       line-height: 1.6;
       padding-bottom: 104px;
-      /* Space for bottom player */
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Dynamic Spotify-style top gradient wash */
     .ambient-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 420px;
+      height: 440px;
       background: radial-gradient(ellipse 80% 70% at 50% -10%, var(--hero-glow), transparent 75%);
       pointer-events: none;
       z-index: 0;
@@ -83,7 +81,7 @@
     .nav-inner {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -102,12 +100,14 @@
       letter-spacing: -0.01em;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
+    .nav-avatar {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      object-fit: cover;
+      object-position: 52% 18%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-highlight);
     }
 
     .nav-links {
@@ -139,12 +139,54 @@
       padding: 0 24px;
     }
 
-    /* Hero Section styled like an Artist / Profile Header */
+    /* Spotify Artist-Style Profile Header */
     .hero {
-      padding: 56px 0 44px;
+      padding: 52px 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(29, 185, 84, 0.25) 60%, rgba(255, 255, 255, 0.04));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 52% 18%;
+      /* Focuses cleanly on face & upper jacket */
+      display: block;
+      background-color: #1a1a1a;
+      filter: contrast(1.03) brightness(1.02);
+    }
+
+    .avatar-status {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid var(--bg-base);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .status-badge {
@@ -152,11 +194,11 @@
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: var(--radius-pill);
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--text-secondary);
     }
@@ -169,26 +211,26 @@
 
     h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-size: clamp(2.3rem, 5.5vw, 3.85rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.08;
+      line-height: 1.06;
       color: var(--text-primary);
     }
 
     .hero-bio {
-      max-width: 58ch;
-      font-size: 1.05rem;
+      max-width: 56ch;
+      font-size: 1rem;
       color: var(--text-secondary);
-      line-height: 1.65;
+      line-height: 1.62;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 8px;
+      gap: 12px;
+      margin-top: 4px;
     }
 
     .btn-play-hero {
@@ -198,8 +240,8 @@
       background: var(--accent);
       color: #000000;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 12px 26px;
+      font-size: 0.9rem;
+      padding: 11px 24px;
       border-radius: var(--radius-pill);
       border: none;
       cursor: pointer;
@@ -219,10 +261,10 @@
       background: transparent;
       color: var(--text-primary);
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 11px 22px;
+      font-size: 0.88rem;
+      padding: 10px 20px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       text-decoration: none;
       transition: border-color var(--transition), background var(--transition);
     }
@@ -234,7 +276,7 @@
 
     /* Sections */
     section {
-      padding: 36px 0;
+      padding: 32px 0;
     }
 
     .section-header {
@@ -248,22 +290,22 @@
 
     h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .section-sub {
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    /* Filter Pills (Spotify Genre/Mood Chips) */
+    /* Filter Pills */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .pill {
@@ -289,7 +331,7 @@
       font-weight: 600;
     }
 
-    /* Project Tracklist Container */
+    /* Project Tracklist */
     .tracklist {
       background: rgba(24, 24, 24, 0.65);
       border: 1px solid var(--border-subtle);
@@ -404,7 +446,6 @@
       transform: rotate(180deg);
     }
 
-    /* Expandable Track Details */
     .track-details {
       display: none;
       padding: 4px 20px 20px 64px;
@@ -426,7 +467,6 @@
       gap: 6px;
     }
 
-    /* Interactive CI/CD Pipeline Visualizer inside Track 1 */
     .pipeline-box {
       margin-top: 16px;
       padding: 14px;
@@ -484,7 +524,7 @@
       background: var(--surface-hover);
     }
 
-    /* Grid Cards for Education & Stack */
+    /* Grid Cards */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -496,7 +536,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 20px;
-      transition: background var(--transition), transform var(--transition);
+      transition: background var(--transition);
     }
 
     .info-card:hover {
@@ -543,7 +583,7 @@
       font-size: 0.95rem;
     }
 
-    /* Sticky Spotify-style Bottom Now-Playing Bar */
+    /* Sticky Bottom Player */
     .player-bar {
       position: fixed;
       bottom: 0;
@@ -704,7 +744,6 @@
       background: var(--accent);
       border-radius: 1px;
       height: 4px;
-      transition: height 0.2s ease;
     }
 
     .playing .eq-bars span:nth-child(1) {
@@ -732,6 +771,18 @@
     }
 
     @media (max-width: 720px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 36px 0 32px;
+      }
+
+      .avatar-wrap {
+        width: 124px;
+        height: 124px;
+      }
+
       .track-details {
         padding-left: 20px;
       }
@@ -755,7 +806,7 @@
   <header>
     <div class="nav-inner">
       <a href="#" class="brand">
-        <span class="brand-dot"></span>
+        <img src="profile.jpg" alt="" class="nav-avatar" onerror="this.style.display='none'">
         <span>Vedant Lawate</span>
       </a>
       <nav class="nav-links">
@@ -768,26 +819,33 @@
 
   <main>
     <section class="hero">
-      <div class="status-badge">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M12 2L14.8 4.8L18.8 4.4L19.6 8.3L23 10.5L21.2 14.1L22.3 18L18.5 19.3L16.8 22.9L13 21.6L9.5 23.5L7.4 20.1L3.5 19.5L4.1 15.5L1.5 12.4L4.6 9.9L4.4 5.9L8.3 5.3L10.7 2L12 2ZM10.4 16.2L16.6 10L15.2 8.6L10.4 13.4L8.3 11.3L6.9 12.7L10.4 16.2Z" />
-        </svg>
-        <span>Open to DevOps &amp; Full-Stack Internships</span>
+      <div class="avatar-wrap">
+        <img src="profile.jpg" alt="Vedant Lawate">
+        <span class="avatar-status" title="Available for opportunities"></span>
       </div>
-      <h1>Vedant Lawate</h1>
-      <p class="hero-bio">
-        Master of Computer Science student based in Maharashtra. I build full-stack web applications and automate their
-        deployment with containers, CI/CD pipelines, and Kubernetes.
-      </p>
-      <div class="hero-actions">
-        <button class="btn-play-hero" id="heroPlayBtn">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M3 2.5v11l10-5.5-10-5.5z" />
+
+      <div class="hero-content">
+        <div class="status-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2L14.8 4.8L18.8 4.4L19.6 8.3L23 10.5L21.2 14.1L22.3 18L18.5 19.3L16.8 22.9L13 21.6L9.5 23.5L7.4 20.1L3.5 19.5L4.1 15.5L1.5 12.4L4.6 9.9L4.4 5.9L8.3 5.3L10.7 2L12 2ZM10.4 16.2L16.6 10L15.2 8.6L10.4 13.4L8.3 11.3L6.9 12.7L10.4 16.2Z" />
           </svg>
-          <span>Explore Projects</span>
-        </button>
-        <a href="mailto:vedantlawate108@gmail.com" class="btn-secondary">Get in touch</a>
+          <span>Open to DevOps &amp; Full-Stack Internships</span>
+        </div>
+        <h1>Vedant Lawate</h1>
+        <p class="hero-bio">
+          Master of Computer Science student based in Maharashtra. I build full-stack web applications and automate
+          their deployment with containers, CI/CD pipelines, and Kubernetes.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-play-hero" id="heroPlayBtn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M3 2.5v11l10-5.5-10-5.5z" />
+            </svg>
+            <span>Explore Projects</span>
+          </button>
+          <a href="mailto:vedantlawate108@gmail.com" class="btn-secondary">Get in touch</a>
+        </div>
       </div>
     </section>
 
@@ -803,7 +861,7 @@
         <div class="tracklist-head">
           <span>#</span>
           <span>Project &amp; Stack</span>
-          <span>Status</span>
+          <span>Details</span>
         </div>
 
         <!-- Track 1 -->
@@ -1042,7 +1100,6 @@
       'Ansible', 'AWS', 'Prometheus', 'Grafana', 'React', 'Node.js', 'MongoDB'
     ];
 
-    // Build Filter Pills
     skills.forEach(skill => {
       const btn = document.createElement('button');
       btn.className = 'pill';
@@ -1067,7 +1124,6 @@
       skillFilters.appendChild(btn);
     });
 
-    // Select & Play a Track
     function selectTrack(index, toggleOpen = true) {
       currentIndex = (index + tracks.length) % tracks.length;
       tracks.forEach((t, i) => {
@@ -1123,7 +1179,6 @@
       progressFill.style.width = `${pct}%`;
     });
 
-    // Pipeline Stage Animation
     const stages = [...document.querySelectorAll('#pipelineSteps .stage')];
     function runPipeline() {
       stages.forEach(s => s.classList.remove('done'));
@@ -1137,7 +1192,6 @@
       runPipeline();
     });
 
-    // Initialize state
     playerBar.classList.add('playing');
     runPipeline();
   </script>
