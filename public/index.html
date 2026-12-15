@@ -1,199 +1,1146 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vedant Lawate | DevOps and web developer</title>
-<meta name="description" content="Portfolio of Vedant Lawate, Master of Computer Science student working in DevOps and full-stack web development.">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#fde9ed;--mute:#eab0bd;--pink:#f7b6c5;--line:rgba(255,205,215,.2);--glass:rgba(255,215,224,.06)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(165deg,#6e1426 0%,#4a0c18 55%,#33060e 100%) fixed;color:var(--ink);font:17px/1.75 "Zen Kaku Gothic New",sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:"Shippori Mincho",serif;font-weight:700;line-height:1.15}
-a{color:var(--pink)}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-#branches{position:fixed;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);z-index:0;transition:transform .4s ease-out}
-#petals{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-main,nav,footer{position:relative;z-index:2;max-width:1000px;margin:auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:10px}
-nav b{font-family:"Shippori Mincho",serif;font-size:1.15rem}
-nav div{display:flex;gap:22px}
-nav a{color:var(--ink);text-decoration:none;opacity:.85}
-nav a:hover{opacity:1;color:var(--pink)}
-.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;max-width:640px}
-h1{font-size:clamp(3rem,10vw,6.2rem);letter-spacing:-.02em;margin-bottom:22px}
-.hero p{font-size:1.2rem;color:var(--mute);max-width:30em}
-.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.btn,button.chip{font:inherit;cursor:pointer;border:1px solid var(--pink);color:var(--pink);background:none;border-radius:99px;padding:7px 20px;text-decoration:none;transition:background .25s,color .25s}
-.btn:hover,.btn.solid,.chip[aria-pressed=true]{background:var(--pink);color:#4a0c18}
-section{padding:70px 0 20px}
-h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:22px}
-.lead{max-width:36em;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
-.chip{padding:4px 14px!important;font-size:.9rem}
-details{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(6px);border-radius:14px;padding:18px 22px;margin-bottom:14px;transition:opacity .3s,border-color .3s,transform .3s}
-details.hit{border-color:var(--pink);transform:translateX(6px)}
-details.dim{opacity:.3}
-summary{cursor:pointer;font:500 1.3rem "Shippori Mincho",serif;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-summary::after{content:"+";color:var(--pink);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-summary small{font:400 .85rem "Zen Kaku Gothic New";color:var(--pink);margin-left:10px}
-details p,details ul{color:var(--mute);margin-top:12px}
-details ul{padding-left:20px}
-.tags{margin-top:12px;font-size:.88rem;color:var(--pink)}
-.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
-.pipe span{border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:.9rem;transition:all .35s}
-.pipe span.on{background:var(--pink);color:#4a0c18;border-color:var(--pink)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{border-left:2px solid var(--pink);padding:4px 0 4px 18px}
-.card b{font-family:"Shippori Mincho",serif;font-size:1.1rem}
-.card span{display:block;color:var(--mute)}
-footer{padding-top:60px;padding-bottom:40px;color:var(--mute);font-size:.9rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#branches{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vedant Lawate — DevOps & Full-Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Vedant Lawate, Master of Computer Science student working in DevOps and full-stack web development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #121212;
+      --bg-elevated: #181818;
+      --bg-highlight: #242424;
+      --bg-glass: rgba(18, 18, 18, 0.78);
+      --surface-subtle: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.1);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #ffffff;
+      --text-secondary: #b3b3b3;
+      --text-muted: #727272;
+      --accent: #1db954;
+      --accent-hover: #1ed760;
+      --accent-tint: rgba(29, 185, 84, 0.15);
+      --hero-glow: rgba(29, 185, 84, 0.22);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --transition: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      padding-bottom: 104px;
+      /* Space for bottom player */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dynamic Spotify-style top gradient wash */
+    .ambient-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 420px;
+      background: radial-gradient(ellipse 80% 70% at 50% -10%, var(--hero-glow), transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.6s ease;
+    }
+
+    /* Sticky Glass Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section styled like an Artist / Profile Header */
+    .hero {
+      padding: 56px 0 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .status-badge svg {
+      width: 14px;
+      height: 14px;
+      fill: #3d91f4;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text-primary);
+    }
+
+    .hero-bio {
+      max-width: 58ch;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-play-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background var(--transition);
+    }
+
+    .btn-play-hero:hover {
+      background: var(--accent-hover);
+      transform: scale(1.03);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-decoration: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+      background: var(--surface-subtle);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Filter Pills (Spotify Genre/Mood Chips) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .pill:hover {
+      background: var(--surface-hover);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--text-primary);
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* Project Tracklist Container */
+    .tracklist {
+      background: rgba(24, 24, 24, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .tracklist-head {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .track-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background var(--transition), opacity 0.25s ease;
+    }
+
+    .track-item:last-child {
+      border-bottom: none;
+    }
+
+    .track-item.dimmed {
+      opacity: 0.32;
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      padding: 14px 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .track-row:hover {
+      background: var(--surface-subtle);
+    }
+
+    .track-item.active .track-row {
+      background: rgba(29, 185, 84, 0.08);
+    }
+
+    .track-num {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+    }
+
+    .track-item.active .track-num {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .track-main {
+      padding-right: 16px;
+    }
+
+    .track-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .track-item.active .track-title {
+      color: var(--accent);
+    }
+
+    .badge-wip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .track-stack {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .track-action {
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .track-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Expandable Track Details */
+    .track-details {
+      display: none;
+      padding: 4px 20px 20px 64px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .track-item.open .track-details {
+      display: block;
+    }
+
+    .track-details ul {
+      padding-left: 18px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Interactive CI/CD Pipeline Visualizer inside Track 1 */
+    .pipeline-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pipeline-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage {
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+    }
+
+    .stage.done {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .btn-mini {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .btn-mini:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Grid Cards for Education & Stack */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .info-card:hover {
+      background: var(--bg-highlight);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .info-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .info-card p {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* Contact Banner */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(29, 185, 84, 0.14), rgba(24, 24, 24, 0.9));
+      border: 1px solid rgba(29, 185, 84, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* Sticky Spotify-style Bottom Now-Playing Bar */
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+    }
+
+    .player-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1.5fr 0.8fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .album-art {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #1db954, #0f5c2b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #000;
+      font-size: 0.95rem;
+    }
+
+    .now-meta {
+      min-width: 0;
+    }
+
+    .now-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .now-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-buttons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: color var(--transition);
+    }
+
+    .ctrl-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .ctrl-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: #000;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .ctrl-play:hover {
+      transform: scale(1.06);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.25s linear;
+    }
+
+    .player-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      background: var(--accent);
+      border-radius: 1px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bars span:nth-child(1) {
+      animation: eq 0.8s infinite ease-in-out;
+    }
+
+    .playing .eq-bars span:nth-child(2) {
+      animation: eq 0.6s infinite ease-in-out 0.2s;
+    }
+
+    .playing .eq-bars span:nth-child(3) {
+      animation: eq 0.9s infinite ease-in-out 0.4s;
+    }
+
+    @keyframes eq {
+
+      0%,
+      100% {
+        height: 4px;
+      }
+
+      50% {
+        height: 14px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .track-details {
+        padding-left: 20px;
+      }
+
+      .player-inner {
+        grid-template-columns: 1fr auto;
+      }
+
+      .player-right,
+      .progress-wrap {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<canvas id="branches" aria-hidden="true"></canvas>
-<canvas id="petals" aria-hidden="true"></canvas>
 
-<nav><b>Vedant Lawate</b><div><a href="#work">Projects</a><a href="#path">Education</a><a href="#contact">Contact</a></div></nav>
+  <div class="ambient-header" id="ambient"></div>
 
-<main>
-  <div class="hero">
-    <h1>Vedant Lawate</h1>
-    <p>Master of Computer Science student. I build full-stack web apps and I'm learning to ship them with containers, pipelines and Kubernetes.</p>
-    <div class="cta"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="mailto:vedantlawate108@gmail.com">Email me</a></div>
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Vedant Lawate</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#education">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="status-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 2L14.8 4.8L18.8 4.4L19.6 8.3L23 10.5L21.2 14.1L22.3 18L18.5 19.3L16.8 22.9L13 21.6L9.5 23.5L7.4 20.1L3.5 19.5L4.1 15.5L1.5 12.4L4.6 9.9L4.4 5.9L8.3 5.3L10.7 2L12 2ZM10.4 16.2L16.6 10L15.2 8.6L10.4 13.4L8.3 11.3L6.9 12.7L10.4 16.2Z" />
+        </svg>
+        <span>Open to DevOps &amp; Full-Stack Internships</span>
+      </div>
+      <h1>Vedant Lawate</h1>
+      <p class="hero-bio">
+        Master of Computer Science student based in Maharashtra. I build full-stack web applications and automate their
+        deployment with containers, CI/CD pipelines, and Kubernetes.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-play-hero" id="heroPlayBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M3 2.5v11l10-5.5-10-5.5z" />
+          </svg>
+          <span>Explore Projects</span>
+        </button>
+        <a href="mailto:vedantlawate108@gmail.com" class="btn-secondary">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2>Selected Work</h2>
+        <span class="section-sub">Click a skill pill to filter, or select a project to inspect</span>
+      </div>
+
+      <div class="filter-bar" id="skillFilters"></div>
+
+      <div class="tracklist" id="projectList">
+        <div class="tracklist-head">
+          <span>#</span>
+          <span>Project &amp; Stack</span>
+          <span>Status</span>
+        </div>
+
+        <!-- Track 1 -->
+        <div class="track-item open active" data-index="0" data-color="rgba(29, 185, 84, 0.24)"
+          data-tags="Docker,Jenkins,AWS,MongoDB,React,Node.js" data-title="CI/CD Pipeline for Containerized MERN App"
+          data-sub="Docker · Jenkins · AWS EC2 · Nginx">
+          <div class="track-row">
+            <div class="track-num">01</div>
+            <div class="track-main">
+              <div class="track-title">
+                <span>CI/CD Pipeline for a Containerized MERN App</span>
+                <span class="badge-wip">In Progress</span>
+              </div>
+              <div class="track-stack">Docker · Docker Compose · Jenkins · GitHub Webhooks · AWS EC2 · Nginx</div>
+            </div>
+            <div class="track-action">
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="track-details">
+            <ul>
+              <li>Containerizing a React, Node.js, and MongoDB application using multi-stage Docker builds and Docker
+                Compose.</li>
+              <li>Configuring a Jenkins pipeline triggered by GitHub webhooks to run tests, push images to Docker Hub,
+                and deploy to AWS EC2 behind Nginx.</li>
+            </ul>
+            <div class="pipeline-box">
+              <div class="pipeline-header">
+                <span>Deployment Pipeline Simulation</span>
+                <button class="btn-mini" id="replayPipeline">Run Build</button>
+              </div>
+              <div class="pipeline-steps" id="pipelineSteps">
+                <span class="stage">1. Git Push</span>
+                <span class="stage">2. Run Tests</span>
+                <span class="stage">3. Docker Build</span>
+                <span class="stage">4. Push Registry</span>
+                <span class="stage">5. Deploy EC2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 2 -->
+        <div class="track-item" data-index="1" data-color="rgba(56, 189, 248, 0.22)"
+          data-tags="Terraform,Ansible,Kubernetes,Helm,Prometheus,Grafana,AWS"
+          data-title="IaC & Kubernetes Cluster Monitoring" data-sub="Terraform · Ansible · k3s · Helm · Grafana">
+          <div class="track-row">
+            <div class="track-num">02</div>
+            <div class="track-main">
+              <div class="track-title">
+                <span>Infrastructure as Code &amp; Kubernetes Monitoring</span>
+                <span class="badge-wip">In Progress</span>
+              </div>
+              <div class="track-stack">Terraform · Ansible · k3s · Helm · Prometheus · Grafana</div>
+            </div>
+            <div class="track-action">
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="track-details">
+            <ul>
+              <li>Provisioning AWS VPC, subnets, security groups, and EC2 instances declaratively with Terraform,
+                followed by Ansible server configuration.</li>
+              <li>Deploying workloads onto lightweight Kubernetes (k3s) via Helm charts with Prometheus metrics and
+                Grafana alerting dashboards.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Track 3 -->
+        <div class="track-item" data-index="2" data-color="rgba(168, 85, 247, 0.22)"
+          data-tags="React,Node.js,Express,MongoDB" data-title="Task Management Web App"
+          data-sub="React · Node.js · Express · MongoDB">
+          <div class="track-row">
+            <div class="track-num">03</div>
+            <div class="track-main">
+              <div class="track-title">
+                <span>Task Management Web App</span>
+              </div>
+              <div class="track-stack">React · Node.js · Express · MongoDB</div>
+            </div>
+            <div class="track-action">
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="track-details">
+            <ul>
+              <li>Full-stack productivity application to create, filter, complete, and delete tasks with a responsive
+                React frontend.</li>
+              <li>RESTful API built with Express and Node.js backed by persistent MongoDB storage.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Track 4 -->
+        <div class="track-item" data-index="3" data-color="rgba(245, 158, 11, 0.2)"
+          data-tags="React,Node.js,Express,MongoDB" data-title="Student Management System"
+          data-sub="React · Node.js · Express · MongoDB">
+          <div class="track-row">
+            <div class="track-num">04</div>
+            <div class="track-main">
+              <div class="track-title">
+                <span>Student Management System</span>
+              </div>
+              <div class="track-stack">React · Node.js · Express · MongoDB</div>
+            </div>
+            <div class="track-action">
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="track-details">
+            <ul>
+              <li>CRUD interface for managing student records built with modular, reusable React components.</li>
+              <li>Structured backend routing and validation in Express with MongoDB document persistence.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-header">
+        <h2>Education &amp; Daily Toolkit</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-tag">Pursuing</div>
+          <h3>Master of Computer Science</h3>
+          <p>Somaiya Vidyavihar University</p>
+        </div>
+        <div class="info-card">
+          <div class="card-tag">Completed</div>
+          <h3>Bachelor of Computer Science</h3>
+          <p>S.I.C.E.S. Degree College</p>
+        </div>
+        <div class="info-card">
+          <div class="card-tag">Core Stack</div>
+          <h3>Everyday Tools</h3>
+          <p>JavaScript, HTML, CSS, REST APIs, Git, GitHub, Linux, VS Code, Postman</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <div>
+          <h2>Let's work together</h2>
+          <p>Currently seeking DevOps or full-stack engineering internships. Based in Badlapur West, Maharashtra.</p>
+        </div>
+        <a href="mailto:vedantlawate108@gmail.com" class="btn-play-hero">vedantlawate108@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Interactive Player -->
+  <div class="player-bar" id="playerBar">
+    <div class="player-inner">
+      <div class="now-playing">
+        <div class="album-art" id="playerBadge">01</div>
+        <div class="now-meta">
+          <div class="now-title" id="playerTitle">CI/CD Pipeline for Containerized MERN App</div>
+          <div class="now-sub" id="playerSub">Docker · Jenkins · AWS EC2 · Nginx</div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <div class="control-buttons">
+          <button class="ctrl-btn" id="prevBtn" title="Previous project" aria-label="Previous project">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M3.3 1a.7.7 0 0 1 .7.7v5.15l9.95-5.744a.7.7 0 0 1 1.05.606v12.575a.7.7 0 0 1-1.05.607L4 9.149V14.3a.7.7 0 0 1-.7.7H1.7a.7.7 0 0 1-.7-.7V1.7a.7.7 0 0 1 .7-.7h1.6z" />
+            </svg>
+          </button>
+          <button class="ctrl-play" id="playToggleBtn" title="Toggle inspection" aria-label="Play or pause">
+            <svg id="playIcon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M2.7 1a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7H2.7zm8 0a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-2.6z" />
+            </svg>
+          </button>
+          <button class="ctrl-btn" id="nextBtn" title="Next project" aria-label="Next project">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M12.7 1a.7.7 0 0 0-.7.7v5.15L2.05 1.107A.7.7 0 0 0 1 1.712v12.575a.7.7 0 0 0 1.05.607L12 9.149V14.3a.7.7 0 0 0 .7.7h1.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-1.6z" />
+            </svg>
+          </button>
+        </div>
+        <div class="progress-wrap">
+          <span id="timeElapsed">01:14</span>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span>03:40</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span id="statusText">Inspecting</span>
+      </div>
+    </div>
   </div>
 
-  <section id="work">
-    <h2>Projects</h2>
-    <p class="lead">Choose a skill and the projects that use it light up. The DevOps work is in progress and labelled that way.</p>
-    <div class="chips" id="chips"></div>
+  <script>
+    const tracks = [...document.querySelectorAll('.track-item')];
+    const skillFilters = document.getElementById('skillFilters');
+    const ambient = document.getElementById('ambient');
+    const playerBar = document.getElementById('playerBar');
+    const playerBadge = document.getElementById('playerBadge');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerSub = document.getElementById('playerSub');
+    const playToggleBtn = document.getElementById('playToggleBtn');
+    const playIcon = document.getElementById('playIcon');
+    const statusText = document.getElementById('statusText');
+    const progressFill = document.getElementById('progressFill');
 
-    <details data-t="Docker,Jenkins,AWS,MongoDB,React,Node.js" open>
-      <summary><span>CI/CD pipeline for a containerized MERN app<small>In progress</small></span></summary>
-      <ul><li>Containerizing a React, Node.js and MongoDB app with a multi-stage Docker build and Docker Compose.</li>
-      <li>Building a Jenkins pipeline, triggered by GitHub webhooks, that tests, builds, publishes to Docker Hub and deploys to AWS EC2 behind Nginx.</li></ul>
-      <div class="pipe" id="pipe" aria-label="Pipeline stages"><span>Push</span><span>Test</span><span>Build image</span><span>Docker Hub</span><span>Deploy to EC2</span><button class="chip" id="run">Replay the flow</button></div>
-      <p class="tags">Docker · Docker Compose · Jenkins · GitHub Webhooks · AWS EC2 · Nginx</p>
-    </details>
+    let currentIndex = 0;
+    let isPlaying = true;
+    let activeSkill = null;
 
-    <details data-t="Terraform,Ansible,Kubernetes,Helm,Prometheus,Grafana,AWS">
-      <summary><span>Infrastructure as code and Kubernetes monitoring<small>In progress</small></span></summary>
-      <ul><li>Provisioning a VPC, subnet, security groups and EC2 on AWS with Terraform, then configuring the servers with Ansible.</li>
-      <li>Deploying the app on Kubernetes (k3s) with Helm, with Prometheus and Grafana dashboards and alert rules for application health.</li></ul>
-      <p class="tags">Terraform · Ansible · k3s · Helm · Prometheus · Grafana</p>
-    </details>
+    const skills = [
+      'All', 'Docker', 'Jenkins', 'Kubernetes', 'Terraform',
+      'Ansible', 'AWS', 'Prometheus', 'Grafana', 'React', 'Node.js', 'MongoDB'
+    ];
 
-    <details data-t="React,Node.js,Express,MongoDB">
-      <summary><span>Task management web app</span></summary>
-      <ul><li>Full-stack app to create, update, complete and delete tasks, with a responsive React interface.</li><li>REST API routes in Express, data stored in MongoDB.</li></ul>
-      <p class="tags">React · Node.js · Express · MongoDB</p>
-    </details>
+    // Build Filter Pills
+    skills.forEach(skill => {
+      const btn = document.createElement('button');
+      btn.className = 'pill';
+      btn.textContent = skill;
+      btn.setAttribute('aria-pressed', skill === 'All' ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        activeSkill = skill === 'All' ? null : skill;
+        [...skillFilters.children].forEach(p => p.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
 
-    <details data-t="React,Node.js,Express,MongoDB">
-      <summary><span>Student management system</span></summary>
-      <ul><li>Add, view, update and delete student records using reusable React components.</li><li>Server routes and logic in Node.js and Express, data stored in MongoDB.</li></ul>
-      <p class="tags">React · Node.js · Express · MongoDB</p>
-    </details>
-  </section>
+        tracks.forEach(track => {
+          if (!activeSkill) {
+            track.classList.remove('dimmed');
+          } else {
+            const tags = track.dataset.tags.split(',');
+            const match = tags.includes(activeSkill);
+            track.classList.toggle('dimmed', !match);
+            if (match) track.classList.add('open');
+          }
+        });
+      });
+      skillFilters.appendChild(btn);
+    });
 
-  <section id="path">
-    <h2>Education and tools</h2>
-    <div class="cols">
-      <div class="card"><b>Master of Computer Science</b><span>Somaiya Vidyavihar University, pursuing</span></div>
-      <div class="card"><b>Bachelor of Computer Science</b><span>S.I.C.E.S. Degree College, completed</span></div>
-      <div class="card"><b>Everyday tools</b><span>JavaScript, HTML, CSS, REST APIs, Git, GitHub, VS Code, Postman, npm</span></div>
-    </div>
-  </section>
+    // Select & Play a Track
+    function selectTrack(index, toggleOpen = true) {
+      currentIndex = (index + tracks.length) % tracks.length;
+      tracks.forEach((t, i) => {
+        t.classList.toggle('active', i === currentIndex);
+        if (i === currentIndex && toggleOpen) {
+          t.classList.toggle('open');
+        }
+      });
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="lead">I'm looking for a DevOps or full-stack internship. Badlapur West, Maharashtra.</p>
-    <p style="margin-top:14px"><a href="mailto:vedantlawate108@gmail.com">vedantlawate108@gmail.com</a></p>
-    <!-- Add your GitHub and LinkedIn links here -->
-  </section>
-</main>
-<footer>© 2026 Vedant Lawate. Move your cursor to stir the petals, click to send a gust.</footer>
+      const active = tracks[currentIndex];
+      playerBadge.textContent = String(currentIndex + 1).padStart(2, '0');
+      playerTitle.textContent = active.dataset.title;
+      playerSub.textContent = active.dataset.sub;
+      ambient.style.background = `radial-gradient(ellipse 80% 70% at 50% -10%, ${active.dataset.color}, transparent 75%)`;
+      progressFill.style.width = `${25 + currentIndex * 22}%`;
+      setPlayingState(true);
+    }
 
-<script>
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let seed=7;const rn=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(seed/2147483647)*(b-a)};
-const PINKS=['#fbd5de','#f7b6c5','#f293aa','#fde9ed'];
+    function setPlayingState(state) {
+      isPlaying = state;
+      playerBar.classList.toggle('playing', isPlaying);
+      statusText.textContent = isPlaying ? 'Inspecting' : 'Paused';
+      playIcon.innerHTML = isPlaying
+        ? '<path d="M2.7 1a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7H2.7zm8 0a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-2.6z"/>'
+        : '<path d="M3 2.5v11l10-5.5-10-5.5z"/>';
+    }
 
-// Branch scene, drawn once per resize
-const bc=document.getElementById('branches'),b=bc.getContext('2d');
-function flower(x,y,r,rot){
-  b.save();b.translate(x,y);b.rotate(rot);
-  const col=PINKS[(rn(0,4))|0];
-  for(let i=0;i<5;i++){b.rotate(Math.PI*2/5);b.beginPath();b.ellipse(0,-r*.55,r*.42,r*.62,0,0,7);b.fillStyle=col;b.globalAlpha=.82;b.fill();}
-  b.globalAlpha=1;b.beginPath();b.arc(0,0,r*.16,0,7);b.fillStyle='#b3243f';b.fill();
-  b.restore();
-}
-function scene(){
-  bc.width=bc.offsetWidth;bc.height=bc.offsetHeight;seed=7;
-  const W=bc.width,H=bc.height,u=Math.min(W,H*1.2)/900,blooms=[];
-  b.lineCap='round';b.strokeStyle='#1c0509';
-  // two limbs entering from top-right and one from the left edge
-  [[W+20,-10,2.55,330*u,15*u,7],[W*.72,-20,2.1,220*u,9*u,6],[-20,H*.42,-.35,240*u,10*u,6]].forEach(p=>{
-    (function grow(x,y,a,len,w,d){
-      if(d<=0)return;
-      const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len,mx=(x+x2)/2+rn(-1,1)*len*.18,my=(y+y2)/2+rn(-1,1)*len*.18;
-      b.globalAlpha=.92;b.lineWidth=Math.max(w,1);b.beginPath();b.moveTo(x,y);b.quadraticCurveTo(mx,my,x2,y2);b.stroke();
-      if(d<=4)for(let i=0;i<3;i++)blooms.push([mx+rn(-1,1)*18*u,my+rn(-1,1)*18*u,rn(7,15)*u,rn(0,6)]);
-      if(d<=3)blooms.push([x2,y2,rn(8,16)*u,rn(0,6)]);
-      grow(x2,y2,a-rn(.35,.75),len*rn(.68,.82),w*.68,d-1);
-      grow(x2,y2,a+rn(.3,.7),len*rn(.66,.8),w*.66,d-1);
-      if(d>3&&rn()>.55)grow(x2,y2,a+rn(-.2,.2),len*.6,w*.55,d-2);
-    })(...p);
-  });
-  blooms.forEach(f=>flower(...f));
-}
-</script>
-<script>
-// Falling petals: three depths, cursor wind, click gusts
-const pc=document.getElementById('petals'),g=pc.getContext('2d');
-let P=[],wind=0,tw=0,lx=0;
-const fit=()=>{pc.width=innerWidth;pc.height=innerHeight;bc.style.height='';scene()};
-const mk=(x,y)=>{const z=.4+Math.random()*.6;return{x,y,z,r:4+z*9,vy:.35+z*.9,vx:0,a:Math.random()*6,s:Math.random()*.03+.01,c:PINKS[(Math.random()*4)|0]}};
-fit();addEventListener('resize',fit);
-for(let i=0;i<(innerWidth<700?26:55);i++)P.push(mk(Math.random()*innerWidth,Math.random()*innerHeight));
-addEventListener('pointermove',e=>{tw=Math.max(-3,Math.min(3,(e.clientX-lx)*.15));lx=e.clientX;
-  bc.style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-10}px)`});
-addEventListener('pointerdown',e=>{
-  for(const p of P){const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy);if(d<260){const f=(1-d/260)*9*p.z;p.vx+=dx/d*f;p.vy+=dy/d*f*.6-2}}
-  for(let i=0;i<14;i++){const p=mk(e.clientX,e.clientY);p.vx=(Math.random()-.5)*7;p.vy=-Math.random()*3;P.push(p)}
-  if(P.length>130)P=P.slice(-130)});
-function frame(){
-  g.clearRect(0,0,pc.width,pc.height);wind+=(tw-wind)*.04;tw*=.96;
-  for(const p of P){
-    p.a+=p.s;p.vx*=.96;p.x+=Math.sin(p.a*2)*.6*p.z+wind*p.z+p.vx;
-    p.y+=Math.max(p.vy,.3+p.z*.4);if(p.vy>1.5)p.vy*=.97;
-    if(p.y>pc.height+20){p.y=-20;p.x=Math.random()*pc.width;p.vy=.35+p.z*.9}
-    p.x=(p.x+pc.width+40)%(pc.width+40);
-    g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,.5+.5*Math.abs(Math.cos(p.a*1.3)));
-    g.globalAlpha=.35+p.z*.5;g.fillStyle=p.c;g.beginPath();g.ellipse(0,0,p.r,p.r*.62,0,0,7);g.fill();g.restore();
-  }
-  if(!still)requestAnimationFrame(frame)
-}
-frame();
+    tracks.forEach((track, idx) => {
+      track.querySelector('.track-row').addEventListener('click', () => {
+        selectTrack(idx, true);
+      });
+    });
 
-// Skill filter
-const all=[...document.querySelectorAll('details')];
-['React','Node.js','Express','MongoDB','Docker','Jenkins','Terraform','Ansible','Kubernetes','Helm','Prometheus','Grafana','AWS'].forEach(s=>{
-  const x=document.createElement('button');x.className='chip';x.textContent=s;x.setAttribute('aria-pressed','false');chips.append(x);
-  x.onclick=()=>{const on=x.getAttribute('aria-pressed')==='false';
-    [...chips.children].forEach(c=>c.setAttribute('aria-pressed','false'));x.setAttribute('aria-pressed',on);
-    all.forEach(d=>{const h=on&&d.dataset.t.split(',').includes(s);d.classList.toggle('hit',h);d.classList.toggle('dim',on&&!h);if(h)d.open=true})}
-});
+    playToggleBtn.addEventListener('click', () => setPlayingState(!isPlaying));
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      selectTrack(currentIndex - 1, false);
+      tracks[currentIndex].classList.add('open');
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      selectTrack(currentIndex + 1, false);
+      tracks[currentIndex].classList.add('open');
+    });
 
-// Pipeline replay
-const st=[...document.querySelectorAll('#pipe span')];
-function play(){st.forEach(s=>s.classList.remove('on'));st.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),(still?0:i*600)+100))}
-run.onclick=e=>{e.preventDefault();play()};
-document.querySelector('details').addEventListener('toggle',function(){if(this.open)play()});play();
-</script>
+    document.getElementById('heroPlayBtn').addEventListener('click', () => {
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      selectTrack(0, false);
+      tracks[0].classList.add('open');
+    });
+
+    document.getElementById('progressBar').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(5, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      progressFill.style.width = `${pct}%`;
+    });
+
+    // Pipeline Stage Animation
+    const stages = [...document.querySelectorAll('#pipelineSteps .stage')];
+    function runPipeline() {
+      stages.forEach(s => s.classList.remove('done'));
+      stages.forEach((stage, i) => {
+        setTimeout(() => stage.classList.add('done'), (i + 1) * 450);
+      });
+    }
+
+    document.getElementById('replayPipeline').addEventListener('click', (e) => {
+      e.stopPropagation();
+      runPipeline();
+    });
+
+    // Initialize state
+    playerBar.classList.add('playing');
+    runPipeline();
+  </script>
 </body>
+
 </html>
