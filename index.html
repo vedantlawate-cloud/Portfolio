@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vedant Lawate | DevOps and web developer</title>
+<meta name="description" content="Portfolio of Vedant Lawate, Master of Computer Science student working in DevOps and full-stack web development.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fde9ed;--mute:#eab0bd;--pink:#f7b6c5;--line:rgba(255,205,215,.2);--glass:rgba(255,215,224,.06)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(165deg,#6e1426 0%,#4a0c18 55%,#33060e 100%) fixed;color:var(--ink);font:17px/1.75 "Zen Kaku Gothic New",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Shippori Mincho",serif;font-weight:700;line-height:1.15}
+a{color:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#branches{position:fixed;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);z-index:0;transition:transform .4s ease-out}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+main,nav,footer{position:relative;z-index:2;max-width:1000px;margin:auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:10px}
+nav b{font-family:"Shippori Mincho",serif;font-size:1.15rem}
+nav div{display:flex;gap:22px}
+nav a{color:var(--ink);text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--pink)}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;max-width:640px}
+h1{font-size:clamp(3rem,10vw,6.2rem);letter-spacing:-.02em;margin-bottom:22px}
+.hero p{font-size:1.2rem;color:var(--mute);max-width:30em}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn,button.chip{font:inherit;cursor:pointer;border:1px solid var(--pink);color:var(--pink);background:none;border-radius:99px;padding:7px 20px;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover,.btn.solid,.chip[aria-pressed=true]{background:var(--pink);color:#4a0c18}
+section{padding:70px 0 20px}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:22px}
+.lead{max-width:36em;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.chip{padding:4px 14px!important;font-size:.9rem}
+details{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(6px);border-radius:14px;padding:18px 22px;margin-bottom:14px;transition:opacity .3s,border-color .3s,transform .3s}
+details.hit{border-color:var(--pink);transform:translateX(6px)}
+details.dim{opacity:.3}
+summary{cursor:pointer;font:500 1.3rem "Shippori Mincho",serif;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+summary::after{content:"+";color:var(--pink);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+summary small{font:400 .85rem "Zen Kaku Gothic New";color:var(--pink);margin-left:10px}
+details p,details ul{color:var(--mute);margin-top:12px}
+details ul{padding-left:20px}
+.tags{margin-top:12px;font-size:.88rem;color:var(--pink)}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.pipe span{border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:.9rem;transition:all .35s}
+.pipe span.on{background:var(--pink);color:#4a0c18;border-color:var(--pink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{border-left:2px solid var(--pink);padding:4px 0 4px 18px}
+.card b{font-family:"Shippori Mincho",serif;font-size:1.1rem}
+.card span{display:block;color:var(--mute)}
+footer{padding-top:60px;padding-bottom:40px;color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#branches{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="branches" aria-hidden="true"></canvas>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<nav><b>Vedant Lawate</b><div><a href="#work">Projects</a><a href="#path">Education</a><a href="#contact">Contact</a></div></nav>
+
+<main>
+  <div class="hero">
+    <h1>Vedant Lawate</h1>
+    <p>Master of Computer Science student. I build full-stack web apps and I'm learning to ship them with containers, pipelines and Kubernetes.</p>
+    <div class="cta"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="mailto:vedantlawate108@gmail.com">Email me</a></div>
+  </div>
+
+  <section id="work">
+    <h2>Projects</h2>
+    <p class="lead">Choose a skill and the projects that use it light up. The DevOps work is in progress and labelled that way.</p>
+    <div class="chips" id="chips"></div>
+
+    <details data-t="Docker,Jenkins,AWS,MongoDB,React,Node.js" open>
+      <summary><span>CI/CD pipeline for a containerized MERN app<small>In progress</small></span></summary>
+      <ul><li>Containerizing a React, Node.js and MongoDB app with a multi-stage Docker build and Docker Compose.</li>
+      <li>Building a Jenkins pipeline, triggered by GitHub webhooks, that tests, builds, publishes to Docker Hub and deploys to AWS EC2 behind Nginx.</li></ul>
+      <div class="pipe" id="pipe" aria-label="Pipeline stages"><span>Push</span><span>Test</span><span>Build image</span><span>Docker Hub</span><span>Deploy to EC2</span><button class="chip" id="run">Replay the flow</button></div>
+      <p class="tags">Docker · Docker Compose · Jenkins · GitHub Webhooks · AWS EC2 · Nginx</p>
+    </details>
+
+    <details data-t="Terraform,Ansible,Kubernetes,Helm,Prometheus,Grafana,AWS">
+      <summary><span>Infrastructure as code and Kubernetes monitoring<small>In progress</small></span></summary>
+      <ul><li>Provisioning a VPC, subnet, security groups and EC2 on AWS with Terraform, then configuring the servers with Ansible.</li>
+      <li>Deploying the app on Kubernetes (k3s) with Helm, with Prometheus and Grafana dashboards and alert rules for application health.</li></ul>
+      <p class="tags">Terraform · Ansible · k3s · Helm · Prometheus · Grafana</p>
+    </details>
+
+    <details data-t="React,Node.js,Express,MongoDB">
+      <summary><span>Task management web app</span></summary>
+      <ul><li>Full-stack app to create, update, complete and delete tasks, with a responsive React interface.</li><li>REST API routes in Express, data stored in MongoDB.</li></ul>
+      <p class="tags">React · Node.js · Express · MongoDB</p>
+    </details>
+
+    <details data-t="React,Node.js,Express,MongoDB">
+      <summary><span>Student management system</span></summary>
+      <ul><li>Add, view, update and delete student records using reusable React components.</li><li>Server routes and logic in Node.js and Express, data stored in MongoDB.</li></ul>
+      <p class="tags">React · Node.js · Express · MongoDB</p>
+    </details>
+  </section>
+
+  <section id="path">
+    <h2>Education and tools</h2>
+    <div class="cols">
+      <div class="card"><b>Master of Computer Science</b><span>Somaiya Vidyavihar University, pursuing</span></div>
+      <div class="card"><b>Bachelor of Computer Science</b><span>S.I.C.E.S. Degree College, completed</span></div>
+      <div class="card"><b>Everyday tools</b><span>JavaScript, HTML, CSS, REST APIs, Git, GitHub, VS Code, Postman, npm</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="lead">I'm looking for a DevOps or full-stack internship. Badlapur West, Maharashtra.</p>
+    <p style="margin-top:14px"><a href="mailto:vedantlawate108@gmail.com">vedantlawate108@gmail.com</a></p>
+    <!-- Add your GitHub and LinkedIn links here -->
+  </section>
+</main>
+<footer>© 2026 Vedant Lawate. Move your cursor to stir the petals, click to send a gust.</footer>
+
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7;const rn=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(seed/2147483647)*(b-a)};
+const PINKS=['#fbd5de','#f7b6c5','#f293aa','#fde9ed'];
+
+// Branch scene, drawn once per resize
+const bc=document.getElementById('branches'),b=bc.getContext('2d');
+function flower(x,y,r,rot){
+  b.save();b.translate(x,y);b.rotate(rot);
+  const col=PINKS[(rn(0,4))|0];
+  for(let i=0;i<5;i++){b.rotate(Math.PI*2/5);b.beginPath();b.ellipse(0,-r*.55,r*.42,r*.62,0,0,7);b.fillStyle=col;b.globalAlpha=.82;b.fill();}
+  b.globalAlpha=1;b.beginPath();b.arc(0,0,r*.16,0,7);b.fillStyle='#b3243f';b.fill();
+  b.restore();
+}
+function scene(){
+  bc.width=bc.offsetWidth;bc.height=bc.offsetHeight;seed=7;
+  const W=bc.width,H=bc.height,u=Math.min(W,H*1.2)/900,blooms=[];
+  b.lineCap='round';b.strokeStyle='#1c0509';
+  // two limbs entering from top-right and one from the left edge
+  [[W+20,-10,2.55,330*u,15*u,7],[W*.72,-20,2.1,220*u,9*u,6],[-20,H*.42,-.35,240*u,10*u,6]].forEach(p=>{
+    (function grow(x,y,a,len,w,d){
+      if(d<=0)return;
+      const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len,mx=(x+x2)/2+rn(-1,1)*len*.18,my=(y+y2)/2+rn(-1,1)*len*.18;
+      b.globalAlpha=.92;b.lineWidth=Math.max(w,1);b.beginPath();b.moveTo(x,y);b.quadraticCurveTo(mx,my,x2,y2);b.stroke();
+      if(d<=4)for(let i=0;i<3;i++)blooms.push([mx+rn(-1,1)*18*u,my+rn(-1,1)*18*u,rn(7,15)*u,rn(0,6)]);
+      if(d<=3)blooms.push([x2,y2,rn(8,16)*u,rn(0,6)]);
+      grow(x2,y2,a-rn(.35,.75),len*rn(.68,.82),w*.68,d-1);
+      grow(x2,y2,a+rn(.3,.7),len*rn(.66,.8),w*.66,d-1);
+      if(d>3&&rn()>.55)grow(x2,y2,a+rn(-.2,.2),len*.6,w*.55,d-2);
+    })(...p);
+  });
+  blooms.forEach(f=>flower(...f));
+}
+</script>
+<script>
+// Falling petals: three depths, cursor wind, click gusts
+const pc=document.getElementById('petals'),g=pc.getContext('2d');
+let P=[],wind=0,tw=0,lx=0;
+const fit=()=>{pc.width=innerWidth;pc.height=innerHeight;bc.style.height='';scene()};
+const mk=(x,y)=>{const z=.4+Math.random()*.6;return{x,y,z,r:4+z*9,vy:.35+z*.9,vx:0,a:Math.random()*6,s:Math.random()*.03+.01,c:PINKS[(Math.random()*4)|0]}};
+fit();addEventListener('resize',fit);
+for(let i=0;i<(innerWidth<700?26:55);i++)P.push(mk(Math.random()*innerWidth,Math.random()*innerHeight));
+addEventListener('pointermove',e=>{tw=Math.max(-3,Math.min(3,(e.clientX-lx)*.15));lx=e.clientX;
+  bc.style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-10}px)`});
+addEventListener('pointerdown',e=>{
+  for(const p of P){const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy);if(d<260){const f=(1-d/260)*9*p.z;p.vx+=dx/d*f;p.vy+=dy/d*f*.6-2}}
+  for(let i=0;i<14;i++){const p=mk(e.clientX,e.clientY);p.vx=(Math.random()-.5)*7;p.vy=-Math.random()*3;P.push(p)}
+  if(P.length>130)P=P.slice(-130)});
+function frame(){
+  g.clearRect(0,0,pc.width,pc.height);wind+=(tw-wind)*.04;tw*=.96;
+  for(const p of P){
+    p.a+=p.s;p.vx*=.96;p.x+=Math.sin(p.a*2)*.6*p.z+wind*p.z+p.vx;
+    p.y+=Math.max(p.vy,.3+p.z*.4);if(p.vy>1.5)p.vy*=.97;
+    if(p.y>pc.height+20){p.y=-20;p.x=Math.random()*pc.width;p.vy=.35+p.z*.9}
+    p.x=(p.x+pc.width+40)%(pc.width+40);
+    g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,.5+.5*Math.abs(Math.cos(p.a*1.3)));
+    g.globalAlpha=.35+p.z*.5;g.fillStyle=p.c;g.beginPath();g.ellipse(0,0,p.r,p.r*.62,0,0,7);g.fill();g.restore();
+  }
+  if(!still)requestAnimationFrame(frame)
+}
+frame();
+
+// Skill filter
+const all=[...document.querySelectorAll('details')];
+['React','Node.js','Express','MongoDB','Docker','Jenkins','Terraform','Ansible','Kubernetes','Helm','Prometheus','Grafana','AWS'].forEach(s=>{
+  const x=document.createElement('button');x.className='chip';x.textContent=s;x.setAttribute('aria-pressed','false');chips.append(x);
+  x.onclick=()=>{const on=x.getAttribute('aria-pressed')==='false';
+    [...chips.children].forEach(c=>c.setAttribute('aria-pressed','false'));x.setAttribute('aria-pressed',on);
+    all.forEach(d=>{const h=on&&d.dataset.t.split(',').includes(s);d.classList.toggle('hit',h);d.classList.toggle('dim',on&&!h);if(h)d.open=true})}
+});
+
+// Pipeline replay
+const st=[...document.querySelectorAll('#pipe span')];
+function play(){st.forEach(s=>s.classList.remove('on'));st.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),(still?0:i*600)+100))}
+run.onclick=e=>{e.preventDefault();play()};
+document.querySelector('details').addEventListener('toggle',function(){if(this.open)play()});play();
+</script>
+</body>
+</html>
